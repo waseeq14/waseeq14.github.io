@@ -6,63 +6,75 @@
     <nav class="sidebar-nav">
       <div class="sidebar-header">~/posts</div>
 
-      {{/* ── Category queries ── */}}
-      {{- $mhl := where .Pages "Params.categories" "intersect" (slice "Writeups") }}
-      {{- $androidWriteups := where $mhl "Params.tags" "intersect" (slice "android") }}
-      {{- $iosWriteups := where $mhl "Params.tags" "intersect" (slice "ios") }}
-      {{- $dvrn := where .Pages "Params.categories" "intersect" (slice "DVRN") }}
-      {{- $androidDirect := where .Pages "Params.categories" "intersect" (slice "Android") }}
-      {{- $iosDirect := where .Pages "Params.categories" "intersect" (slice "iOS") }}
-      {{- $azureDirect := where .Pages "Params.categories" "intersect" (slice "Azure") }}
-      {{- $awsDirect := where .Pages "Params.categories" "intersect" (slice "AWS") }}
-      {{- $pwnedLabs := where .Pages "Params.categories" "intersect" (slice "Pwned Labs") }}
-      {{- $azurePwnedLabs := where $pwnedLabs "Params.tags" "intersect" (slice "azure") }}
-      {{- $awsPwnedLabs := where $pwnedLabs "Params.tags" "intersect" (slice "aws") }}
-
-      {{/* ── Mobile Security ── */}}
-      {{- if or $androidWriteups $dvrn $androidDirect $iosWriteups $iosDirect }}
+      {{/* ── Category queries ── */}} {{- $mhl := where .Pages
+      "Params.categories" "intersect" (slice "Writeups") }} {{- $androidWriteups
+      := where $mhl "Params.tags" "intersect" (slice "android") }} {{-
+      $iosWriteups := where $mhl "Params.tags" "intersect" (slice "ios") }} {{-
+      $dvrn := where .Pages "Params.categories" "intersect" (slice "DVRN") }}
+      {{- $androidDirect := where .Pages "Params.categories" "intersect" (slice
+      "Android") }} {{- $iosDirect := where .Pages "Params.categories"
+      "intersect" (slice "iOS") }} {{- $azureDirect := where .Pages
+      "Params.categories" "intersect" (slice "Azure") }} {{- $awsDirect := where
+      .Pages "Params.categories" "intersect" (slice "AWS") }} {{- $pwnedLabs :=
+      where .Pages "Params.categories" "intersect" (slice "Pwned Labs") }} {{-
+      $azurePwnedLabs := where $pwnedLabs "Params.tags" "intersect" (slice
+      "azure") }} {{- $awsPwnedLabs := where $pwnedLabs "Params.tags"
+      "intersect" (slice "aws") }} {{- $provingGrounds := where .Pages
+      "Params.categories" "intersect" (slice "Proving Grounds") }} {{-
+      $pgActiveDirectory := where $provingGrounds "Params.tags" "intersect"
+      (slice "active-directory") }} {{- $pgDirect := complement
+      $pgActiveDirectory $provingGrounds }} {{/* ── Mobile Security ── */}} {{-
+      if or $androidWriteups $dvrn $androidDirect $iosWriteups $iosDirect }}
       <div class="sidebar-section" data-open="true">
         <button class="sidebar-toggle" aria-expanded="true">
           <span class="toggle-icon">▾</span> Mobile Security/
         </button>
         <div class="sidebar-children">
-          {{/* Android */}}
-          {{- if or $androidWriteups $dvrn $androidDirect }}
+          {{/* Android */}} {{- if or $androidWriteups $dvrn $androidDirect }}
           <div class="sidebar-section" data-open="true">
             <button class="sidebar-toggle sub" aria-expanded="true">
               <span class="toggle-icon">▾</span> Android/
             </button>
             <div class="sidebar-children">
-              {{/* Direct posts (no sub-folder) */}}
-              {{- range $androidDirect.ByDate.Reverse }}
-              <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+              {{/* Direct posts (no sub-folder) */}} {{- range
+              $androidDirect.ByDate.Reverse }}
+              <a
+                class="sidebar-link"
+                href="{{ .Permalink }}"
+                title="{{ .Title }}"
+              >
                 <span class="sidebar-file">{{ .Title }}</span>
               </a>
-              {{- end }}
-              {{/* Mobile Hacking Labs */}}
-              {{- if $androidWriteups }}
+              {{- end }} {{/* Mobile Hacking Labs */}} {{- if $androidWriteups
+              }}
               <div class="sidebar-section" data-open="true">
                 <button class="sidebar-toggle sub" aria-expanded="true">
                   <span class="toggle-icon">▾</span> Mobile Hacking Labs/
                 </button>
                 <div class="sidebar-children">
                   {{- range $androidWriteups.ByDate.Reverse }}
-                  <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+                  <a
+                    class="sidebar-link"
+                    href="{{ .Permalink }}"
+                    title="{{ .Title }}"
+                  >
                     <span class="sidebar-file">{{ .Title }}</span>
                   </a>
                   {{- end }}
                 </div>
               </div>
-              {{- end }}
-              {{/* DVRN */}}
-              {{- if $dvrn }}
+              {{- end }} {{/* DVRN */}} {{- if $dvrn }}
               <div class="sidebar-section" data-open="true">
                 <button class="sidebar-toggle sub" aria-expanded="true">
                   <span class="toggle-icon">▾</span> DVRN/
                 </button>
                 <div class="sidebar-children">
                   {{- range $dvrn.ByDate }}
-                  <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+                  <a
+                    class="sidebar-link"
+                    href="{{ .Permalink }}"
+                    title="{{ .Title }}"
+                  >
                     <span class="sidebar-file">{{ .Title }}</span>
                   </a>
                   {{- end }}
@@ -71,29 +83,33 @@
               {{- end }}
             </div>
           </div>
-          {{- end }}
-          {{/* iOS */}}
-          {{- if or $iosWriteups $iosDirect }}
+          {{- end }} {{/* iOS */}} {{- if or $iosWriteups $iosDirect }}
           <div class="sidebar-section" data-open="true">
             <button class="sidebar-toggle sub" aria-expanded="true">
               <span class="toggle-icon">▾</span> iOS/
             </button>
             <div class="sidebar-children">
-              {{/* Direct posts (no sub-folder) */}}
-              {{- range $iosDirect.ByDate.Reverse }}
-              <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+              {{/* Direct posts (no sub-folder) */}} {{- range
+              $iosDirect.ByDate.Reverse }}
+              <a
+                class="sidebar-link"
+                href="{{ .Permalink }}"
+                title="{{ .Title }}"
+              >
                 <span class="sidebar-file">{{ .Title }}</span>
               </a>
-              {{- end }}
-              {{/* Mobile Hacking Labs */}}
-              {{- if $iosWriteups }}
+              {{- end }} {{/* Mobile Hacking Labs */}} {{- if $iosWriteups }}
               <div class="sidebar-section" data-open="true">
                 <button class="sidebar-toggle sub" aria-expanded="true">
                   <span class="toggle-icon">▾</span> Mobile Hacking Labs/
                 </button>
                 <div class="sidebar-children">
                   {{- range $iosWriteups.ByDate.Reverse }}
-                  <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+                  <a
+                    class="sidebar-link"
+                    href="{{ .Permalink }}"
+                    title="{{ .Title }}"
+                  >
                     <span class="sidebar-file">{{ .Title }}</span>
                   </a>
                   {{- end }}
@@ -105,37 +121,40 @@
           {{- end }}
         </div>
       </div>
-      {{- end }}
-
-      {{/* ── Cloud Security ── */}}
-      {{- if or $azureDirect $azurePwnedLabs $awsDirect $awsPwnedLabs }}
+      {{- end }} {{/* ── Cloud Security ── */}} {{- if or $azureDirect
+      $azurePwnedLabs $awsDirect $awsPwnedLabs }}
       <div class="sidebar-section" data-open="true">
         <button class="sidebar-toggle" aria-expanded="true">
           <span class="toggle-icon">▾</span> Cloud Security/
         </button>
         <div class="sidebar-children">
-          {{/* Azure */}}
-          {{- if or $azureDirect $azurePwnedLabs }}
+          {{/* Azure */}} {{- if or $azureDirect $azurePwnedLabs }}
           <div class="sidebar-section" data-open="true">
             <button class="sidebar-toggle sub" aria-expanded="true">
               <span class="toggle-icon">▾</span> Azure/
             </button>
             <div class="sidebar-children">
-              {{/* Direct posts (no sub-folder) */}}
-              {{- range $azureDirect.ByDate.Reverse }}
-              <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+              {{/* Direct posts (no sub-folder) */}} {{- range
+              $azureDirect.ByDate.Reverse }}
+              <a
+                class="sidebar-link"
+                href="{{ .Permalink }}"
+                title="{{ .Title }}"
+              >
                 <span class="sidebar-file">{{ .Title }}</span>
               </a>
-              {{- end }}
-              {{/* Pwned Labs */}}
-              {{- if $azurePwnedLabs }}
+              {{- end }} {{/* Pwned Labs */}} {{- if $azurePwnedLabs }}
               <div class="sidebar-section" data-open="true">
                 <button class="sidebar-toggle sub" aria-expanded="true">
                   <span class="toggle-icon">▾</span> Pwned Labs/
                 </button>
                 <div class="sidebar-children">
                   {{- range $azurePwnedLabs.ByDate.Reverse }}
-                  <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+                  <a
+                    class="sidebar-link"
+                    href="{{ .Permalink }}"
+                    title="{{ .Title }}"
+                  >
                     <span class="sidebar-file">{{ .Title }}</span>
                   </a>
                   {{- end }}
@@ -144,29 +163,33 @@
               {{- end }}
             </div>
           </div>
-          {{- end }}
-          {{/* AWS */}}
-          {{- if or $awsDirect $awsPwnedLabs }}
+          {{- end }} {{/* AWS */}} {{- if or $awsDirect $awsPwnedLabs }}
           <div class="sidebar-section" data-open="true">
             <button class="sidebar-toggle sub" aria-expanded="true">
               <span class="toggle-icon">▾</span> AWS/
             </button>
             <div class="sidebar-children">
-              {{/* Direct posts (no sub-folder) */}}
-              {{- range $awsDirect.ByDate.Reverse }}
-              <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+              {{/* Direct posts (no sub-folder) */}} {{- range
+              $awsDirect.ByDate.Reverse }}
+              <a
+                class="sidebar-link"
+                href="{{ .Permalink }}"
+                title="{{ .Title }}"
+              >
                 <span class="sidebar-file">{{ .Title }}</span>
               </a>
-              {{- end }}
-              {{/* Pwned Labs */}}
-              {{- if $awsPwnedLabs }}
+              {{- end }} {{/* Pwned Labs */}} {{- if $awsPwnedLabs }}
               <div class="sidebar-section" data-open="true">
                 <button class="sidebar-toggle sub" aria-expanded="true">
                   <span class="toggle-icon">▾</span> Pwned Labs/
                 </button>
                 <div class="sidebar-children">
                   {{- range $awsPwnedLabs.ByDate.Reverse }}
-                  <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+                  <a
+                    class="sidebar-link"
+                    href="{{ .Permalink }}"
+                    title="{{ .Title }}"
+                  >
                     <span class="sidebar-file">{{ .Title }}</span>
                   </a>
                   {{- end }}
@@ -178,11 +201,40 @@
           {{- end }}
         </div>
       </div>
-      {{- end }}
-
-      {{/* ── DevSecOps (Projects) ── */}}
-      {{- $devsecops := where .Pages "Params.categories" "intersect" (slice "DevSecOps") }}
-      {{- if $devsecops }}
+      {{- end }} {{/* ── Proving Grounds ── */}} {{- if $provingGrounds }}
+      <div class="sidebar-section" data-open="true">
+        <button class="sidebar-toggle" aria-expanded="true">
+          <span class="toggle-icon">▾</span> Proving Grounds/
+        </button>
+        <div class="sidebar-children">
+          {{/* Direct posts (no sub-folder) */}} {{- range
+          $pgDirect.ByDate.Reverse }}
+          <a class="sidebar-link" href="{{ .Permalink }}" title="{{ .Title }}">
+            <span class="sidebar-file">{{ .Title }}</span>
+          </a>
+          {{- end }} {{/* Active Directory */}} {{- if $pgActiveDirectory }}
+          <div class="sidebar-section" data-open="true">
+            <button class="sidebar-toggle sub" aria-expanded="true">
+              <span class="toggle-icon">▾</span> Active Directory/
+            </button>
+            <div class="sidebar-children">
+              {{- range $pgActiveDirectory.ByDate.Reverse }}
+              <a
+                class="sidebar-link"
+                href="{{ .Permalink }}"
+                title="{{ .Title }}"
+              >
+                <span class="sidebar-file">{{ .Title }}</span>
+              </a>
+              {{- end }}
+            </div>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }} {{/* ── DevSecOps (Projects) ── */}} {{- $devsecops := where
+      .Pages "Params.categories" "intersect" (slice "DevSecOps") }} {{- if
+      $devsecops }}
       <div class="sidebar-section" data-open="true">
         <button class="sidebar-toggle" aria-expanded="true">
           <span class="toggle-icon">▾</span> DevSecOps/
@@ -196,7 +248,6 @@
         </div>
       </div>
       {{- end }}
-
     </nav>
   </aside>
 
@@ -205,11 +256,19 @@
     <header class="page-header">
       {{- .Content }}
       <h1>
-        {{ .Title }}
-        {{- if (and (eq .Kind "section") (site.Params.ShowRssButtonInSectionTermList)) }}
+        {{ .Title }} {{- if (and (eq .Kind "section")
+        (site.Params.ShowRssButtonInSectionTermList)) }}
         <a href="index.xml" title="RSS" aria-label="RSS">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" height="23">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            height="23"
+          >
             <path d="M4 11a9 9 0 0 1 9 9" />
             <path d="M4 4a16 16 0 0 1 16 16" />
             <circle cx="5" cy="19" r="1" />
@@ -218,19 +277,14 @@
         {{- end }}
       </h1>
       {{- if .Description }}
-      <div class="post-description">
-        {{ .Description | markdownify }}
-      </div>
+      <div class="post-description">{{ .Description | markdownify }}</div>
       {{- end }}
     </header>
 
-    {{- $pages := union .Pages .Sections }}
-
-    {{- $paginator := .Paginate $pages }}
-
-    {{- range $index, $page := $paginator.Pages }}
-    {{- $class := "post-entry" }}
-    {{- $isHidden := (site.Params.cover.hiddenInList | default site.Params.cover.hidden | default true) }}
+    {{- $pages := union .Pages .Sections }} {{- $paginator := .Paginate $pages
+    }} {{- range $index, $page := $paginator.Pages }} {{- $class := "post-entry"
+    }} {{- $isHidden := (site.Params.cover.hiddenInList | default
+    site.Params.cover.hidden | default true) }}
     <article class="{{ $class }}">
       <header class="entry-header">
         <h2>
@@ -243,27 +297,28 @@
       </div>
       {{- else if (and .Summary (not $.Params.hideSummary)) }}
       <div class="entry-content">
-        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+        <p>
+          {{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end
+          }}
+        </p>
       </div>
+      {{- end }} {{- if not (.Param "hideMeta") }}
+      <footer class="entry-footer">{{- partial "post_meta.html" . -}}</footer>
       {{- end }}
-      {{- if not (.Param "hideMeta") }}
-      <footer class="entry-footer">
-        {{- partial "post_meta.html" . -}}
-      </footer>
-      {{- end }}
-      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+      <a
+        class="entry-link"
+        aria-label="post link to {{ .Title | plainify }}"
+        href="{{ .Permalink }}"
+      ></a>
     </article>
-    {{- end }}
-
-    {{- if gt $paginator.TotalPages 1 }}
+    {{- end }} {{- if gt $paginator.TotalPages 1 }}
     <footer class="page-footer">
       <nav class="pagination">
         {{- if $paginator.HasPrev }}
         <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">
           « {{ i18n "prev_page" | default "Prev" }}
         </a>
-        {{- end }}
-        {{- if $paginator.HasNext }}
+        {{- end }} {{- if $paginator.HasNext }}
         <a class="next" href="{{ $paginator.Next.URL | absURL }}">
           {{ i18n "next_page" | default "Next" }} »
         </a>
@@ -276,17 +331,17 @@
 
 {{/* ── Sidebar toggle script ──────────────────────────────────────── */}}
 <script>
-(function() {
-  document.querySelectorAll('.sidebar-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var section = this.closest('.sidebar-section');
-      var open = section.getAttribute('data-open') === 'true';
-      section.setAttribute('data-open', !open);
-      this.setAttribute('aria-expanded', !open);
-      this.querySelector('.toggle-icon').textContent = open ? '▸' : '▾';
+  (function () {
+    document.querySelectorAll(".sidebar-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var section = this.closest(".sidebar-section");
+        var open = section.getAttribute("data-open") === "true";
+        section.setAttribute("data-open", !open);
+        this.setAttribute("aria-expanded", !open);
+        this.querySelector(".toggle-icon").textContent = open ? "▸" : "▾";
+      });
     });
-  });
-})();
+  })();
 </script>
 
 {{- end }}{{/* end main */}}
