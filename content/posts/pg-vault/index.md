@@ -1,6 +1,6 @@
 ---
 title: "Coercing Auth from a Writable Share"
-date: 2026-12-15
+date: 2026-12-15T00:00:00+05:00
 draft: false
 categories: ["Proving Grounds"]
 tags:
