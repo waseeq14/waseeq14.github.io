@@ -24,6 +24,8 @@ params:
   title: Waseeq Ur Rehman
   description: "Cybersecurity professional - penetration tester, researcher, and writer."
   author: Waseeq Ur Rehman
+  # Default link-preview image (LinkedIn, WhatsApp, X…) for pages without their own
+  images: ["/images/og.png"]
   defaultTheme: dark
   disableThemeToggle: false
   ShowReadingTime: true
@@ -54,9 +56,9 @@ params:
     buttons:
       - name: ">whoami"
         url: about
-      - name: "cd Blog/"
+      - name: "cd blog/"
         url: posts
-      - name: "cd Projects/"
+      - name: "cd projects/"
         url: projects
 
   socialIcons:

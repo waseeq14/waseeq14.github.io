@@ -50,7 +50,7 @@
             {{- range after 1 . }}
             <a class="button" href="{{ trim .url " " }}" rel="noopener" title="{{ .name }}">
                 <span class="button-inner">
-                    {{ .name }}
+                    {{- .name }}
                     {{- if (findRE "://" .url) }}&nbsp;
                     <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="14" width="14">
@@ -67,4 +67,24 @@
         {{- end }}
     </div>
     {{- end}}
+
+    {{- /* ── Recent posts terminal (left gutter on wide screens) ── */}}
+    {{- $recent := first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+    {{- with $recent }}
+    <div class="term" aria-label="Recent posts">
+        <div class="term-bar">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title">waseeq@sec: ~</span>
+        </div>
+        <div class="term-body">
+            <div class="term-line"><span class="term-prompt">$</span> ls -lt posts/ | head -5</div>
+            <div class="term-out term-posts">
+                {{- range . }}
+                <a href="{{ .Permalink }}" title="{{ .Title }}"><span class="term-date">{{ .Date.Format "Jan 02" }}</span><span class="term-post-title">{{ .Title }}</span></a>
+                {{- end }}
+            </div>
+            <div class="term-line"><span class="term-prompt">$</span> <span class="term-cursor">▋</span></div>
+        </div>
+    </div>
+    {{- end }}
 </div>

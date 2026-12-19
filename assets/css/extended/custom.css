@@ -155,9 +155,15 @@ h1.post-title,
 
 .profile .buttons:not(.buttons-whoami) a.button .button-inner::after {
   content:     "▋";
-  color:       var(--purple-light);
+  color:       inherit;
   animation:   blink 1s step-end infinite;
   margin-left: 2px;
+}
+
+/* Same cursor gap on every terminal button (flex drops stray whitespace) */
+.profile .buttons a.button .button-inner {
+  display:     inline-flex;
+  align-items: center;
 }
 
 /* ── Profile buttons ────────────────────────────────────────────────── */
@@ -618,4 +624,126 @@ h1.post-title,
   .posts-sidebar {
     display: none;
   }
+}
+
+/* ── Landing page recent-posts terminal ────────────────────────────── */
+/* Wide screens: sits in the empty left gutter, vertically centred,
+   so the profile stays centred and the page doesn't scroll.
+   Narrow screens: drops below the profile. */
+.profile {
+  position:      relative;
+}
+
+.term {
+  width:         100%;
+  max-width:     440px;
+  margin:        24px auto 0;
+  text-align:    left;
+  border:        1px solid var(--border);
+  background:    var(--code-bg);
+  font-size:     0.78rem;
+  line-height:   1.65;
+}
+
+@media (min-width: 1400px) {
+  .term {
+    position:    absolute;
+    top:         50%;
+    /* centred in the empty space left of the profile column */
+    right:       calc(100% + (50vw - 50% - 340px) / 2);
+    transform:   translateY(-50%);
+    width:       340px;
+    margin:      0;
+  }
+}
+
+@media (min-width: 1800px) {
+  .term {
+    width:       400px;
+    right:       calc(100% + (50vw - 50% - 400px) / 2);
+  }
+}
+
+.term-bar {
+  display:       flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.term-dot {
+  width:         9px;
+  height:        9px;
+  border-radius: 50%;
+  background:    var(--border);
+}
+
+.term-title {
+  margin-left:   8px;
+  color:         var(--secondary);
+  font-size:     0.72rem;
+}
+
+.term-body {
+  padding:       10px 14px 12px;
+}
+
+.term-line {
+  color:         var(--primary);
+}
+
+.term-line + .term-out,
+.term-out + .term-line {
+  margin-top:    4px;
+}
+
+.term-out + .term-line {
+  margin-top:    8px;
+}
+
+.term-prompt {
+  color:         var(--purple-light);
+  margin-right:  4px;
+  user-select:   none;
+}
+
+.term-cursor {
+  color:         var(--purple-light);
+  animation:     blink 1s step-end infinite;
+}
+
+.term-out {
+  color:         var(--secondary);
+}
+
+.term-posts a {
+  display:       flex;
+  gap:           12px;
+  color:         var(--secondary);
+  text-decoration: none;
+  box-shadow:    none !important;
+  transition:    color var(--transition);
+}
+
+.term-posts a:hover {
+  color:         var(--purple-light);
+}
+
+.term-date {
+  flex-shrink:   0;
+  white-space:   nowrap;
+}
+
+.term-post-title {
+  display:            -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp:         2;
+  overflow:           hidden;
+  min-width:          0;
+}
+
+.term-posts a + a {
+  margin-top:    3px;
 }
