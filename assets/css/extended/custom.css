@@ -41,6 +41,47 @@ h1.post-title,
   font-weight: 700;
 }
 
+/* ── Gold / silver medal text (About page) ─────────────────────────── */
+@keyframes medal-shine {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.medal {
+  font-weight:             700;
+  background-size:         250% auto;
+  -webkit-background-clip: text;
+  background-clip:         text;
+  -webkit-text-fill-color: transparent;
+  animation:               medal-shine 4s linear infinite;
+  white-space:             nowrap;
+}
+
+.medal-gold {
+  background-image: linear-gradient(110deg,
+    #b8860b 0%, #f5d76e 20%, #fff6c8 30%, #f5d76e 40%, #b8860b 60%, #f5d76e 80%, #b8860b 100%);
+}
+
+.medal-silver {
+  background-image: linear-gradient(110deg,
+    #8a8d91 0%, #d9dde2 20%, #ffffff 30%, #d9dde2 40%, #8a8d91 60%, #d9dde2 80%, #8a8d91 100%);
+}
+
+/* light theme: darker metals so the text stays readable on white */
+body:not(.dark) .medal-gold {
+  background-image: linear-gradient(110deg,
+    #8a6408 0%, #c99a1c 20%, #e8c25a 30%, #c99a1c 40%, #8a6408 60%, #c99a1c 80%, #8a6408 100%);
+}
+
+body:not(.dark) .medal-silver {
+  background-image: linear-gradient(110deg,
+    #5f6368 0%, #9aa0a6 20%, #c4c8cc 30%, #9aa0a6 40%, #5f6368 60%, #9aa0a6 80%, #5f6368 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medal { animation: none; background-position: center; }
+}
+
 /* ── About page ─────────────────────────────────────────────────────── */
 :root {
   --violet: #c792ea;
@@ -746,4 +787,9 @@ h1.post-title,
 
 .term-posts a + a {
   margin-top:    3px;
+}
+
+/* Hide the recent-posts terminal on phones */
+@media (max-width: 768px) {
+  .term { display: none; }
 }

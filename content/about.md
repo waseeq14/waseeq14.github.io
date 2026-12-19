@@ -26,17 +26,6 @@ My work leans toward offensive security - penetration testing, reverse engineeri
 
 ---
 
-## Education
-
-<div class="accent-section">
-
-- BS Cyber Security — COMSATS University Islamabad, PK
-- HSSC-ICS — Concordia College, Rawalpindi, PK
-
-</div>
-
----
-
 ## Certifications
 
 <div class="accent-section">
@@ -65,9 +54,20 @@ My work leans toward offensive security - penetration testing, reverse engineeri
 
 **Academic**
 
-- BS Cyber Security, COMSATS University Islamabad — Gold Medalist
-- Comsats Industrial Connect'25 — 1st place for Automated Cyber Reasoning System (ACRS)
-- HSSC-ICS, Concordia College Rawalpindi — Silver Medalist
+- Graduated with a BS in Cyber Security from COMSATS University Islamabad as a <span class="medal medal-gold">Gold Medalist</span>.
+- Won 1st place at Comsats Industrial Connect'25 with my final year project, the Automated Cyber Reasoning System (ACRS).
+- Completed HSSC-ICS at Concordia College Rawalpindi as a <span class="medal medal-silver">Silver Medalist</span>.
+
+</div>
+
+---
+
+## Education
+
+<div class="accent-section">
+
+- BS Cyber Security — COMSATS University Islamabad, PK
+- HSSC-ICS — Concordia College, Rawalpindi, PK
 
 </div>
 
